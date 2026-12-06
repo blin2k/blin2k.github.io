@@ -1,0 +1,25 @@
+---
+const links = [
+  ["Work", "/#work"],
+  ["Research", "/#research"],
+  ["About", "/#about"],
+  ["Contact", "/#contact"],
+];
+---
+
+<header class="site-header" data-header transition:persist="site-header">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="sr-only">Toggle navigation</span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
+    {links.map(([label, href]) => (
+      <a class={label === "Contact" ? "nav-contact magnetic" : ""} href={href}>
+        {label}
+        {label === "Contact" && <span aria-hidden="true">↘</span>}
+      </a>
+    ))}
+  </nav>
+</header>

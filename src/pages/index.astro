@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { workProjects } from "../data/work";
 
 const title = "Boshen Lin — Product Engineer building useful AI";
 const description =
@@ -25,33 +27,6 @@ const principles = [
     number: "04",
     title: "Details compound",
     body: "Copy, latency, error states, spacing, and recovery paths are part of the product—not finishing touches.",
-  },
-];
-
-const work = [
-  {
-    index: "01",
-    eyebrow: "AI writing systems",
-    title: "Signal in the noise",
-    summary:
-      "A product and platform system for AI-assisted writing, detection, evaluation, and subscription workflows. I worked across the web experience, service layer, analytics, and multi-site content infrastructure.",
-    tags: ["Next.js", "NestJS", "Analytics", "Subscriptions"],
-  },
-  {
-    index: "02",
-    eyebrow: "AI companion app",
-    title: "Stories that remember",
-    summary:
-      "A multilingual consumer product spanning Flutter, web, and service infrastructure. The work included persistent memory, recommendation, proactive messaging, community content, and mobile monetization.",
-    tags: ["Flutter", "NestJS", "Memory", "In-app purchase"],
-  },
-  {
-    index: "03",
-    eyebrow: "3D generation",
-    title: "Ideas, given dimension",
-    summary:
-      "An image-to-3D product with generation queues, mesh processing, export pipelines, cloud assets, and credit accounting. The goal was to make a technical workflow feel direct and recoverable.",
-    tags: ["Three.js", "Queues", "3D pipelines", "Cloud storage"],
   },
 ];
 
@@ -88,22 +63,9 @@ const experience = [
 ---
 
 <BaseLayout {title} {description}>
-  <header class="site-header" data-header>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="sr-only">Toggle navigation</span>
-      <span></span>
-      <span></span>
-    </button>
+  <SiteHeader />
 
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#research">Research</a>
-      <a href="#about">About</a>
-      <a class="nav-contact magnetic" href="#contact">Contact <span aria-hidden="true">↘</span></a>
-    </nav>
-  </header>
-
-  <main id="main-content">
+  <main id="main-content" data-page-main>
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-grid section-shell">
         <div class="hero-copy">
@@ -132,7 +94,7 @@ const experience = [
               class="text-link magnetic"
               href="https://doi.org/10.22260/CRC-CSCE-2025/0182"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Read the paper <span aria-hidden="true">↗</span>
             </a>
@@ -222,7 +184,7 @@ const experience = [
 
         <div class="work-list">
           {
-            work.map((project, projectIndex) => (
+            workProjects.map((project, projectIndex) => (
               <article class={`project project-${projectIndex + 1}`} data-reveal data-tilt>
                 <div class="project-copy">
                   <div class="project-meta">
@@ -234,6 +196,10 @@ const experience = [
                   <ul class="project-tags" aria-label="Technologies and product areas">
                     {project.tags.map((tag) => <li>{tag}</li>)}
                   </ul>
+                  <a class="project-open" href={`/work/${project.slug}/`}>
+                    Read the case study
+                    <span aria-hidden="true">→</span>
+                  </a>
                 </div>
 
                 <div class="project-visual" aria-hidden="true">
@@ -241,8 +207,8 @@ const experience = [
                     <svg class="signal-art" viewBox="0 0 640 520" role="presentation">
                       <defs>
                         <radialGradient id="signalGlow" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stop-color="#d65b3f" stop-opacity=".2" />
-                          <stop offset="100%" stop-color="#d65b3f" stop-opacity="0" />
+                          <stop offset="0%" stop-color="var(--accent)" stop-opacity=".2" />
+                          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
                         </radialGradient>
                       </defs>
                       <circle cx="320" cy="260" r="155" fill="url(#signalGlow)" />
@@ -322,7 +288,7 @@ const experience = [
               class="button button-light magnetic"
               href="https://doi.org/10.22260/CRC-CSCE-2025/0182"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               DOI & paper
               <span aria-hidden="true">↗</span>
@@ -331,9 +297,10 @@ const experience = [
               class="text-link text-link-light magnetic"
               href="https://www.iaarc.org/publications/fulltext/CSCE_CRC_2025_FinalPaper-PDF_312.pdf"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Full text PDF
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -346,24 +313,28 @@ const experience = [
 
           <div class="research-metrics">
             <div>
-              <strong><span data-count="97.4">0</span><small>%</small></strong>
+              <strong><span data-count="97.4">97.4</span><small>%</small></strong>
               <span>fewer search nodes</span>
             </div>
             <div>
-              <strong><span data-count="98.6">0</span><small>%</small></strong>
+              <strong><span data-count="98.6">98.6</span><small>%</small></strong>
               <span>fewer search loops</span>
             </div>
             <div>
-              <strong><span data-count="89">0</span><small>%</small></strong>
+              <strong><span data-count="89">89</span><small>%</small></strong>
               <span>lower cumulative lift</span>
             </div>
           </div>
+          <p class="metric-baseline">
+            <span>01–02</span> vs. standard 3D grid A*
+            <span>03</span> vs. penalty-free path
+          </p>
 
           <svg class="path-diagram" viewBox="0 0 620 510" role="img" aria-label="Spherical crane path optimization diagram">
             <defs>
               <radialGradient id="pathGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#d65b3f" stop-opacity=".15" />
-                <stop offset="100%" stop-color="#d65b3f" stop-opacity="0" />
+                        <stop offset="0%" stop-color="var(--accent)" stop-opacity=".15" />
+                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
               </radialGradient>
             </defs>
             <circle cx="310" cy="255" r="196" fill="url(#pathGlow)" />
@@ -397,7 +368,7 @@ const experience = [
       <div class="about-grid">
         <div class="about-portrait" data-reveal aria-label="Monogram for Boshen Lin">
           <span>BL</span>
-          <div class="portrait-cross" aria-hidden="true">＋</div>
+          <div class="portrait-cross" aria-hidden="true">+</div>
           <p>BSc Computing Science (Honors)<br />University of Alberta · 2021–2026</p>
         </div>
 
@@ -444,7 +415,8 @@ const experience = [
       <div class="section-shell contact-shell">
         <p class="section-index" data-reveal>05 / Contact</p>
         <h2 id="contact-title" data-reveal>
-          Have a hard problem<br />worth making <em>simple?</em>
+          <span>Have a hard problem</span>{" "}
+          <span class="contact-heading-line">worth making <em>simple?</em></span>
         </h2>
         <p class="contact-copy" data-reveal>
           I’m interested in AI products, product engineering, and teams that treat craft as a
@@ -454,18 +426,33 @@ const experience = [
         <div class="contact-actions" data-reveal>
           <a class="button button-primary magnetic" href="mailto:blin1@ualberta.ca">
             Say hello
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">→</span>
           </a>
           <button class="copy-button magnetic" type="button" data-copy-email="blin1@ualberta.ca">
+            <span class="copy-icon" aria-hidden="true">
+              <svg class="copy-icon-default" viewBox="0 0 20 20">
+                <rect x="6.5" y="6.5" width="9" height="9" rx="1.5"></rect>
+                <path d="M4.5 12.5h-.5A1.5 1.5 0 0 1 2.5 11V4A1.5 1.5 0 0 1 4 2.5h7A1.5 1.5 0 0 1 12.5 4v.5"></path>
+              </svg>
+              <svg class="copy-icon-success" viewBox="0 0 20 20">
+                <path d="m4.5 10 3.2 3.2 7.8-7.8"></path>
+              </svg>
+            </span>
             <span data-copy-label>Copy email</span>
           </button>
           <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
         </div>
 
         <div class="contact-links" data-reveal>
-          <a href="https://github.com/blin2k" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/boshen-lin/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://doi.org/10.22260/CRC-CSCE-2025/0182" target="_blank" rel="noreferrer">Research</a>
+          <a href="https://github.com/blin2k" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/boshen-lin/" target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://doi.org/10.22260/CRC-CSCE-2025/0182" target="_blank" rel="noopener noreferrer">
+            Research <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <footer class="site-footer">
