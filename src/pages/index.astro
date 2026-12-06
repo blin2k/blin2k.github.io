@@ -76,7 +76,7 @@ const experience = [
 
           <h1 id="hero-title" class="hero-title">
             <span class="hero-line"><span>AI, made</span></span>
-            <span class="hero-line"><span>useful.</span></span>
+            <span class="hero-line"><span><em>useful.</em></span></span>
           </h1>
 
           <p class="hero-lede hero-enter">
@@ -116,34 +116,51 @@ const experience = [
           </dl>
         </div>
 
-        <figure class="hero-artifact" data-artifact>
-          <div class="artifact-orbit artifact-orbit-one" aria-hidden="true"></div>
-          <div class="artifact-orbit artifact-orbit-two" aria-hidden="true"></div>
-          <div class="artifact-frame">
-            <img
-              src="/assets/quiet-intelligence.webp"
-              alt="Layered glass and ceramic system diagram showing models, memory, tools, and interface orbiting a human need"
-              width="1536"
-              height="1024"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <div class="artifact-reticle" aria-hidden="true">
-              <span></span>
-              <span></span>
+        <figure class="hero-artifact" data-artifact aria-labelledby="artifact-title">
+          <div class="artifact-sheet artifact-sheet-back" aria-hidden="true">
+            <span>Working notes</span>
+            <i></i><i></i><i></i>
+          </div>
+          <div class="artifact-sheet artifact-sheet-front">
+            <div class="field-note-header">
+              <span>Field note / 01</span>
+              <span>Human ↔ machine</span>
             </div>
-            <div class="artifact-shade" aria-hidden="true"></div>
-            <div class="artifact-annotations" aria-hidden="true">
-              <span class="artifact-label artifact-label-model"><i></i>Model</span>
-              <span class="artifact-label artifact-label-memory"><i></i>Memory</span>
-              <span class="artifact-label artifact-label-interface"><i></i>Interface</span>
-              <span class="artifact-label artifact-label-tools"><i></i>Tools</span>
-              <span class="artifact-label artifact-label-core"><i></i>Human need</span>
+
+            <div class="field-note-heading">
+              <p>THE USEFUL SYSTEM</p>
+              <p class="field-note-title" id="artifact-title">A need,<br /><em>not a prompt.</em></p>
             </div>
+
+            <ol class="human-loop">
+              <li>
+                <span>01 / Notice</span>
+                <p>Someone arrives with intent that is still incomplete.</p>
+              </li>
+              <li>
+                <span>02 / Interpret</span>
+                <p>The model finds likely meaning without taking control.</p>
+              </li>
+              <li>
+                <span>03 / Remember</span>
+                <p>Context stays present as a quiet, useful trail.</p>
+              </li>
+              <li>
+                <span>04 / Return</span>
+                <p>The interface gives the next good action back to the person.</p>
+              </li>
+            </ol>
+
+            <div class="field-note-footer">
+              <span>Operating principle</span>
+              <p>The model can be complicated. The moment of use should stay clear.</p>
+            </div>
+
+            <span class="field-note-stamp" aria-hidden="true">Human<br />in the loop</span>
           </div>
           <figcaption class="artifact-caption">
-            <span>01 / A useful system</span>
-            <p>One human need at the center. Models, memory, tools, and interface orbit it.</p>
+            <span>01 / Working paper</span>
+            <p>Software is at its best when it feels like a thoughtful tool, not a machine demanding attention.</p>
           </figcaption>
         </figure>
       </div>
