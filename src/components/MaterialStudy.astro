@@ -1,0 +1,119 @@
+---
+const materials = [
+  {
+    id: "paper",
+    index: "01",
+    label: "Paper",
+    role: "Human context",
+    description:
+      "Warm, imperfect, and light. Paper holds the unfinished thought before the system turns it into action.",
+  },
+  {
+    id: "ceramic",
+    index: "02",
+    label: "Ceramic",
+    role: "Interface",
+    description:
+      "Fired, cool, and precise. Ceramic gives a digital control a believable resting weight and response.",
+  },
+  {
+    id: "metal",
+    index: "03",
+    label: "Metal",
+    role: "Engineering",
+    description:
+      "Machined, dense, and durable. Metal represents the invisible infrastructure that keeps an experience steady.",
+  },
+];
+---
+
+<section
+  id="material-study"
+  class="material-study"
+  data-material-study
+  data-reveal
+  aria-labelledby="material-study-title"
+>
+  <div class="material-study-copy">
+    <p class="section-index">01.1 / Material study</p>
+    <h3 id="material-study-title">
+      Ideas need a surface.<br />
+      <em>Interfaces need gravity.</em>
+    </h3>
+    <p class="material-study-intro">
+      A small physical study of the layers behind the work: human context, an interface that
+      responds, and the engineering that makes the whole thing endure.
+    </p>
+    <p class="material-study-note">
+      HTML keeps the meaning. WebGPU adds weight, light, and response.
+    </p>
+
+    <div
+      class="material-selector"
+      role="radiogroup"
+      aria-label="Inspect a material"
+      data-oyn-surface="recess"
+    >
+      <span
+        class="material-selection-face"
+        data-oyn-surface="ceramic-key"
+        aria-hidden="true"
+      ></span>
+      {
+        materials.map((material) => (
+          <button
+            type="button"
+            role="radio"
+            data-material-target={material.id}
+            aria-checked={material.id === "paper" ? "true" : "false"}
+            tabindex={material.id === "paper" ? "0" : "-1"}
+          >
+            <span>{material.index}</span>
+            <strong>{material.label}</strong>
+            <small>{material.role}</small>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="material-readout" aria-live="polite">
+      <span data-material-readout-index>01</span>
+      <p data-material-readout-description>{materials[0].description}</p>
+    </div>
+  </div>
+
+  <figure class="material-stage" data-material-stage>
+    <div class="material-device" data-oyn-surface="panel">
+      <div class="material-stage-meta" aria-hidden="true">
+        <span>Study no. 01 / Three.js</span>
+        <span>Ceramic · WebGPU / CSS fallback</span>
+      </div>
+
+      <div class="material-canvas-shell">
+        <canvas data-material-canvas aria-hidden="true"></canvas>
+        <div class="material-fallback" aria-hidden="true">
+          <div class="fallback-paper"><i></i><i></i><i></i></div>
+          <div class="fallback-ceramic"><span></span></div>
+          <div class="fallback-metal"><span></span></div>
+          <div class="fallback-thread"></div>
+        </div>
+      </div>
+
+      <div class="material-device-status" aria-hidden="true">
+        <span><i></i> Live material</span>
+        <span>Pointer light / 30 fps</span>
+      </div>
+    </div>
+
+    <figcaption>
+      <span>Fig. 01 / Material relations</span>
+      <p>
+        Paper carries intent. Ceramic gives it an interface. Metal holds the system together.
+      </p>
+    </figcaption>
+  </figure>
+</section>
+
+<script>
+  import "../scripts/material-study";
+</script>

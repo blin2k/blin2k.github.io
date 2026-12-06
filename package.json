@@ -13,12 +13,17 @@
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
+    "@oyn/core": "^0.0.0",
+    "@oyn/materials": "^0.0.0",
     "astro": "^7.4.14",
     "motion": "^15.0.1",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.187.0",
+    "@webgpu/types": "^0.1.74",
     "typescript": "^6.0.3"
   }
 }

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import MaterialStudy from "../components/MaterialStudy.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { workProjects } from "../data/work";
 
@@ -86,7 +87,11 @@ const experience = [
           </p>
 
           <div class="hero-actions hero-enter">
-            <a class="button button-primary magnetic" href="#work">
+            <a
+              class="button button-primary"
+              href="#work"
+              data-oyn-surface="ceramic"
+            >
               Explore selected work
               <span aria-hidden="true">↓</span>
             </a>
@@ -190,6 +195,8 @@ const experience = [
           ))
         }
       </div>
+
+      <MaterialStudy />
     </section>
 
     <section class="work-section" id="work" aria-labelledby="work-title">
@@ -441,11 +448,20 @@ const experience = [
         </p>
 
         <div class="contact-actions" data-reveal>
-          <a class="button button-primary magnetic" href="mailto:blin1@ualberta.ca">
+          <a
+            class="button button-primary"
+            href="mailto:blin1@ualberta.ca"
+            data-oyn-surface="ceramic"
+          >
             Say hello
             <span aria-hidden="true">→</span>
           </a>
-          <button class="copy-button magnetic" type="button" data-copy-email="blin1@ualberta.ca">
+          <button
+            class="copy-button"
+            type="button"
+            data-copy-email="blin1@ualberta.ca"
+            data-oyn-surface="machined"
+          >
             <span class="copy-icon" aria-hidden="true">
               <svg class="copy-icon-default" viewBox="0 0 20 20">
                 <rect x="6.5" y="6.5" width="9" height="9" rx="1.5"></rect>
@@ -475,7 +491,7 @@ const experience = [
         <footer class="site-footer">
           <span>© 2026 Boshen Lin</span>
           <span>Made with care in Shenzhen</span>
-          <span>Astro · Motion</span>
+          <span>Astro · Motion · WebGPU · Three.js</span>
         </footer>
       </div>
     </section>
