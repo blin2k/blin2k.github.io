@@ -1,0 +1,73 @@
+---
+interface Props {
+  slug: string;
+  label?: string;
+}
+
+const { slug, label } = Astro.props;
+
+// Project a fluted torus into the preview plane. The lines are sampled from one shared surface.
+function meshPoint(u: number, v: number) {
+  const tube = 28 + 5 * Math.cos(u * 6 + v);
+  const radius = 67 + tube * Math.cos(v);
+  const x = radius * Math.cos(u);
+  const y = radius * Math.sin(u);
+  const z = tube * Math.sin(v) + 14 * Math.cos(u * 2);
+  return `${(150 + x * 0.94 - y * 0.34).toFixed(1)},${(106 + x * 0.22 + y * 0.57 - z * 0.72).toFixed(1)}`;
+}
+
+const ring = Math.PI * 2;
+const mesh = slug === "3d-generation" ? [
+  ...Array.from({ length: 15 }, (_, v) =>
+    Array.from({ length: 73 }, (_, u) => meshPoint((u / 72) * ring, (v / 15) * ring)).join(" ")),
+  ...Array.from({ length: 40 }, (_, u) =>
+    Array.from({ length: 25 }, (_, v) => meshPoint((u / 40) * ring, (v / 24) * ring)).join(" ")),
+] : [];
+---
+
+<div class:list={["preview", `preview--${slug}`]} aria-hidden={label ? undefined : "true"} role={label ? "img" : undefined} aria-label={label}>
+  {slug === "ai-writing-systems" && (
+    <div class="sample-editor">
+      <div class="sample-window-bar">
+        <span class="sample-dot-group"><i></i><i></i><i></i></span>
+        <span>Writing workspace</span><span>Draft</span>
+      </div>
+      <div class="sample-editor-body">
+        <div class="sample-document">
+          <span class="sample-document-label">Document</span>
+          <p class="sample-document-title">On quiet technology</p>
+          <p>A tool earns its place when the work gets easier to see. The best ones make room for <mark>the person using them.</mark></p>
+          <p class="sample-document-extra">A good interface helps you decide what to do next.</p>
+        </div>
+        <div class="sample-review">
+          <span class="sample-document-label">Review</span>
+          <strong>Clarity</strong>
+          <p>One passage to revisit</p>
+          <span class="sample-review-note">Consider a concrete example here.</span>
+        </div>
+      </div>
+    </div>
+  )}
+  {slug === "ai-companion-app" && (
+    <div class="sample-phone">
+      <div class="sample-phone-top"><span>9:41</span><span></span></div>
+      <div class="sample-chat-title"><span class="sample-avatar"></span><strong>Mara</strong></div>
+      <div class="sample-chat-body">
+        <p>Should we go back to the lighthouse?</p>
+        <p>You left a letter there last time. Shall we find out who read it?</p>
+        <span class="sample-memory">✧ Remembered from last time</span>
+      </div>
+      <div class="sample-chat-input">Continue the story <span>↑</span></div>
+    </div>
+  )}
+  {slug === "3d-generation" && (
+    <div class="sample-mesh">
+      <div class="sample-mesh-top"><span>Model preview</span><span><i></i> Ready</span></div>
+      <svg viewBox="0 0 300 217" fill="none" focusable="false">
+        <g class="sample-mesh-grid"><path d="M23 150h254M32 160h236M49 170h202M73 180h154M150 136v55M108 138l-48 45m132-45 48 45" /></g>
+        <g class="sample-mesh-lines">{mesh.map((points) => <polyline {points} />)}</g>
+      </svg>
+      <div class="sample-mesh-bottom"><span>Mesh</span><span>Export GLB ↗</span></div>
+    </div>
+  )}
+</div>

@@ -1,497 +1,228 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MaterialStudy from "../components/MaterialStudy.astro";
+import ProjectPreview from "../components/ProjectPreview.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { workProjects } from "../data/work";
 
-const title = "Boshen Lin — Product Engineer building useful AI";
+const title = "Boshen Lin — Product Engineer";
 const description =
-  "Boshen Lin is a product-minded engineer working at the intersection of AI systems, software craft, and interaction design.";
-
-const principles = [
-  {
-    number: "01",
-    title: "Useful before impressive",
-    body: "A model only matters when it removes work, uncertainty, or friction. I start with the job to be done.",
-  },
-  {
-    number: "02",
-    title: "Make the system legible",
-    body: "Complex systems should reveal their state, limits, and next action without making people study them.",
-  },
-  {
-    number: "03",
-    title: "Motion should explain",
-    body: "Animation earns its place by showing hierarchy, continuity, or change. Never as decoration on a timer.",
-  },
-  {
-    number: "04",
-    title: "Details compound",
-    body: "Copy, latency, error states, spacing, and recovery paths are part of the product—not finishing touches.",
-  },
-];
+  "Boshen Lin designs and builds AI products, from the interface people touch to the systems that keep it working.";
 
 const experience = [
   {
-    date: "2026 — NOW",
+    date: "2026 — Now",
     role: "Product Engineer",
     company: "Xiaoma Fuzhi",
     place: "Shenzhen",
-    text: "Building AI products across web, mobile, service infrastructure, growth, and operations.",
+    text: "Building AI products across web, mobile, and the services that support them.",
   },
   {
     date: "2024 — 2025",
     role: "Software Engineer",
     company: "University of Alberta",
     place: "Edmonton",
-    text: "Built research software and real-time interfaces while completing a first-author publication in construction automation.",
+    text: "Built research software and real-time interfaces for construction automation.",
   },
   {
     date: "2024 — 2025",
     role: "Full-stack Engineer",
     company: "So Shall We.co",
     place: "Edmonton",
-    text: "Built analytics, ETL, and reporting systems across advertising and product data sources.",
+    text: "Built analytics, ETL, and reporting systems for advertising and product data.",
   },
   {
     date: "2023",
     role: "Software Engineer Intern",
     company: "Leettle Mint",
     place: "Pittsburgh",
-    text: "Developed financial data interfaces with a focus on latency, caching, and readable visualization.",
+    text: "Built financial data interfaces with a focus on latency, caching, and readable charts.",
   },
+];
+
+const metrics = [
+  { value: "97.4%", label: "fewer search nodes", baseline: "vs. standard 3D grid A*" },
+  { value: "≥98.6%", label: "fewer search loops", baseline: "vs. standard 3D grid A*" },
+  { value: "89%", label: "less cumulative lift", baseline: "vs. penalty-free path" },
 ];
 ---
 
 <BaseLayout {title} {description}>
   <SiteHeader />
 
-  <main id="main-content" data-page-main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid section-shell">
-        <div class="hero-copy">
-          <p class="eyebrow hero-enter">
-            <span class="status-dot" aria-hidden="true"></span>
-            Product engineer · AI systems · Currently in Shenzhen
-          </p>
+  <main id="main-content">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-byline"><span aria-hidden="true"></span> Boshen Lin <span class="byline-divider" aria-hidden="true">/</span> Product engineer</p>
+        <h1 id="hero-title">Software with <em>a human touch.</em></h1>
+        <p class="hero-summary">
+          I design and build AI products, from the interface people touch to the systems that keep it working.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work" data-oyn-surface="ceramic">
+            Selected work <span aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
 
-          <h1 id="hero-title" class="hero-title">
-            <span class="hero-line"><span>AI, made</span></span>
-            <span class="hero-line"><span><em>useful.</em></span></span>
-          </h1>
+      <figure class="hero-figure" data-light-study>
+        <div class="hero-image">
+          <img
+            src="/assets/tactile-study.webp"
+            srcset="/assets/tactile-study-small.webp 640w, /assets/tactile-study.webp 1200w"
+            sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1370px) 46vw, 630px"
+            width="1200"
+            height="1200"
+            alt="A hand rests on the knurled dial of an ivory ceramic instrument beside an orange switch."
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="hero-caption">
+          <span>A study in touch</span>
+          <button class="light-toggle" type="button" data-light-toggle aria-pressed="false" hidden>
+            <span aria-hidden="true"></span> Low light
+          </button>
+        </figcaption>
+      </figure>
+    </section>
 
-          <p class="hero-lede hero-enter">
-            I’m Boshen Lin, a product-minded engineer turning ambitious models into calm, durable
-            software. My work sits between product intuition, system design, and the last 10% that
-            makes an interface feel inevitable.
-          </p>
+    <section class="work-section section-shell" id="work" aria-labelledby="work-title">
+      <div class="section-rule"><span class="section-index">01 / Selected work</span><span>Web · Mobile · 3D</span></div>
+      <div class="chapter-heading">
+        <h2 id="work-title">Selected work</h2>
+        <p>Three products shaped by the things a good demo can skip: uncertainty, memory, and waiting.</p>
+      </div>
 
-          <div class="hero-actions hero-enter">
-            <a
-              class="button button-primary"
-              href="#work"
-              data-oyn-surface="ceramic"
-            >
-              Explore selected work
-              <span aria-hidden="true">↓</span>
+      <div class="work-list">
+        {workProjects.map((project) => (
+          <article class="project">
+            <a href={`/work/${project.slug}/`} class="project-link" aria-labelledby={`title-${project.slug}`}>
+              <ProjectPreview slug={project.slug} />
+              <div class="project-copy">
+                <div>
+                  <p class="project-category">{project.eyebrow}</p>
+                  <h3 id={`title-${project.slug}`}>{project.title}</h3>
+                  <p>{project.shortSummary}</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </div>
             </a>
-            <a
-              class="text-link magnetic"
-              href="https://doi.org/10.22260/CRC-CSCE-2025/0182"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Read the paper <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-          <dl class="hero-facts hero-enter" aria-label="Quick facts">
-            <div>
-              <dt>Focus</dt>
-              <dd>Product engineering</dd>
-            </div>
-            <div>
-              <dt>Foundations</dt>
-              <dd>Computer science & research</dd>
-            </div>
-            <div>
-              <dt>Toolkit</dt>
-              <dd>TypeScript · Python · Flutter</dd>
-            </div>
+    <div class="studio-band">
+      <div class="section-shell">
+        <MaterialStudy />
+      </div>
+    </div>
+
+    <section class="research-section section-shell" id="research" aria-labelledby="research-title">
+      <div class="section-rule"><span class="section-index">03 / Research</span><span>CSCE / CRC · 2025</span></div>
+      <div class="research-grid">
+        <div class="research-copy">
+          <h2 id="research-title">A safer path <em>through space.</em></h2>
+          <p>
+            For my first-author paper, I redesigned a 3D path-planning algorithm around the
+            way a crane actually moves. A spherical A* search takes a slightly longer route
+            to improve clearance and reduce how far the load has to rise.
+          </p>
+          <a class="text-link" href="https://doi.org/10.22260/CRC-CSCE-2025/0182" target="_blank" rel="noopener noreferrer">
+            Read the paper <span aria-hidden="true">↗</span>
+          </a>
+          <dl class="research-metrics">
+            {metrics.map(({ value, label, baseline }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd><strong>{value}</strong><small>{baseline}</small></dd>
+              </div>
+            ))}
           </dl>
         </div>
 
-        <figure class="hero-artifact" data-artifact aria-labelledby="artifact-title">
-          <div class="artifact-sheet artifact-sheet-back" aria-hidden="true">
-            <span>Working notes</span>
-            <i></i><i></i><i></i>
-          </div>
-          <div class="artifact-sheet artifact-sheet-front">
-            <div class="field-note-header">
-              <span>Field note / 01</span>
-              <span>Human ↔ machine</span>
-            </div>
-
-            <div class="field-note-heading">
-              <p>THE USEFUL SYSTEM</p>
-              <p class="field-note-title" id="artifact-title">A need,<br /><em>not a prompt.</em></p>
-            </div>
-
-            <ol class="human-loop">
-              <li>
-                <span>01 / Notice</span>
-                <p>Someone arrives with intent that is still incomplete.</p>
-              </li>
-              <li>
-                <span>02 / Interpret</span>
-                <p>The model finds likely meaning without taking control.</p>
-              </li>
-              <li>
-                <span>03 / Remember</span>
-                <p>Context stays present as a quiet, useful trail.</p>
-              </li>
-              <li>
-                <span>04 / Return</span>
-                <p>The interface gives the next good action back to the person.</p>
-              </li>
-            </ol>
-
-            <div class="field-note-footer">
-              <span>Operating principle</span>
-              <p>The model can be complicated. The moment of use should stay clear.</p>
-            </div>
-
-            <span class="field-note-stamp" aria-hidden="true">Human<br />in the loop</span>
-          </div>
-          <figcaption class="artifact-caption">
-            <span>01 / Working paper</span>
-            <p>Software is at its best when it feels like a thoughtful tool, not a machine demanding attention.</p>
+        <figure class="research-plate">
+          <svg viewBox="0 0 520 333" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">Schematic comparison of a route with safety penalties and a route without them.</title>
+            <g class="diagram-grid" fill="none">
+              <ellipse cx="257" cy="174" rx="207" ry="111" transform="rotate(-12 257 174)" />
+              <ellipse cx="257" cy="174" rx="168" ry="87" transform="rotate(-12 257 174)" />
+              <ellipse cx="257" cy="174" rx="130" ry="64" transform="rotate(-12 257 174)" />
+              <ellipse cx="257" cy="174" rx="89" ry="41" transform="rotate(-12 257 174)" />
+              <path d="M257 35v260M51 218l419-91M133 70l248 208M61 135l387 89" />
+              <path d="M257 174 160 119M257 174l154 44" stroke-dasharray="3 6" />
+            </g>
+            <g class="diagram-obstacle">
+              <path d="m187 166 43-24 37 20-43 25zM187 166v37l37 21v-37m0 37 43-25v-37" />
+              <path d="m283 177 28-16 35 18-30 17zM283 177v30l33 18v-29m0 29 30-17v-29" />
+            </g>
+            <path class="diagram-route diagram-route-risk" d="M86 147c62 5 74 71 147 58s115-30 193 22" />
+            <path class="diagram-route diagram-route-safe" d="M86 147c35-42 114-73 186-60 84 15 144 68 154 140" />
+            <circle class="diagram-point" cx="86" cy="147" r="5" />
+            <circle class="diagram-point" cx="426" cy="227" r="5" />
+            <text x="51" y="131">PICK</text>
+            <text x="436" y="249">SET</text>
+          </svg>
+          <figcaption>
+            <span><i></i> With safety penalties</span>
+            <span><i></i> Penalty-free</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="manifesto section-shell" aria-labelledby="manifesto-title">
-      <div class="section-heading" data-reveal>
-        <p class="section-index">01 / Method</p>
-        <h2 id="manifesto-title">Less interface.<br /><em>More understanding.</em></h2>
-      </div>
-      <p class="manifesto-intro" data-reveal>
-        I’m drawn to products that feel obvious after the fact. That means shaping the model, the
-        interaction, and the operational system together—then removing anything that does not help
-        someone move forward.
-      </p>
-
-      <div class="principles-grid">
-        {
-          principles.map((principle) => (
-            <article class="principle-card" data-reveal>
-              <span class="principle-number">{principle.number}</span>
-              <div>
-                <h3>{principle.title}</h3>
-                <p>{principle.body}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <MaterialStudy />
-    </section>
-
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="section-shell">
-        <div class="section-heading work-heading" data-reveal>
-          <p class="section-index">02 / Selected work</p>
-          <h2 id="work-title">Products with<br /><em>a point of view.</em></h2>
-        </div>
-
-        <div class="work-list">
-          {
-            workProjects.map((project, projectIndex) => (
-              <article class={`project project-${projectIndex + 1}`} data-reveal data-tilt>
-                <div class="project-copy">
-                  <div class="project-meta">
-                    <span>{project.index}</span>
-                    <span>{project.eyebrow}</span>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <ul class="project-tags" aria-label="Technologies and product areas">
-                    {project.tags.map((tag) => <li>{tag}</li>)}
-                  </ul>
-                  <a class="project-open" href={`/work/${project.slug}/`}>
-                    Read the case study
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-
-                <div class="project-visual" aria-hidden="true">
-                  {projectIndex === 0 && (
-                    <svg class="signal-art" viewBox="0 0 640 520" role="presentation">
-                      <defs>
-                        <radialGradient id="signalGlow" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stop-color="var(--accent)" stop-opacity=".2" />
-                          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-                        </radialGradient>
-                      </defs>
-                      <circle cx="320" cy="260" r="155" fill="url(#signalGlow)" />
-                      <circle class="art-ring" cx="320" cy="260" r="151" />
-                      <circle class="art-ring art-ring-dash" cx="320" cy="260" r="119" />
-                      <circle class="art-ring" cx="320" cy="260" r="226" />
-                      <path class="art-wave art-wave-a" d="M92 286 C142 198 170 374 226 270 S316 146 370 264 S452 362 526 226" />
-                      <path class="art-wave art-wave-b" d="M92 320 C174 274 202 336 260 300 S344 240 404 316 S484 270 552 306" />
-                      <path class="art-cross" d="M320 36v34M320 450v34M96 260h34M510 260h34" />
-                      <circle class="art-node" cx="320" cy="260" r="7" />
-                    </svg>
-                  )}
-                  {projectIndex === 1 && (
-                    <div class="memory-art">
-                      <div class="memory-device">
-                        <div class="device-top"><span></span><span>10:24</span></div>
-                        <div class="device-title">A conversation<br />that stays.</div>
-                        <div class="memory-pill memory-pill-one">remembered your voice</div>
-                        <div class="memory-pill memory-pill-two">continued the story</div>
-                        <div class="memory-pill memory-pill-three">knew what mattered</div>
-                        <div class="memory-rings"><i></i><i></i><i></i></div>
-                      </div>
-                      <span class="memory-label">Persistent context / mobile + web</span>
-                    </div>
-                  )}
-                  {projectIndex === 2 && (
-                    <svg class="space-art" viewBox="0 0 640 520" role="presentation">
-                      <defs>
-                        <linearGradient id="meshStroke" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#151515" stop-opacity=".88" />
-                          <stop offset="100%" stop-color="#151515" stop-opacity=".12" />
-                        </linearGradient>
-                      </defs>
-                      <g class="mesh-rotator">
-                        <ellipse cx="320" cy="260" rx="194" ry="194" />
-                        <ellipse cx="320" cy="260" rx="194" ry="78" />
-                        <ellipse cx="320" cy="260" rx="78" ry="194" />
-                        <ellipse cx="320" cy="260" rx="154" ry="154" transform="rotate(45 320 260)" />
-                        <ellipse cx="320" cy="260" rx="154" ry="154" transform="rotate(-45 320 260)" />
-                        <path d="M126 260h388M320 66v388M176 114l288 292M464 114L176 406" />
-                      </g>
-                      <circle class="space-point" cx="464" cy="181" r="5" />
-                      <circle class="space-point space-point-small" cx="209" cy="360" r="3" />
-                      <text x="474" y="173" class="space-label">form</text>
-                      <text x="156" y="387" class="space-label">volume</text>
-                    </svg>
-                  )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="research-section" id="research" aria-labelledby="research-title">
-      <div class="research-grid section-shell">
-        <div class="research-copy">
-          <div class="section-heading inverse" data-reveal>
-            <p class="section-index">03 / Research</p>
-            <h2 id="research-title">A path with<br /><em>fewer branches.</em></h2>
-          </div>
-
-          <p class="research-abstract" data-reveal>
-            My first-author work rethinks 3D crane path planning by aligning the search space with
-            how a crane actually moves. A spherical, radial A* variant adds user-defined penalties
-            for clearance, elevation, and angular limits—trading a little distance for a much safer
-            trajectory.
-          </p>
-
-          <blockquote data-reveal>
-            “Make the algorithm understand the machine.”
-          </blockquote>
-
-          <div class="research-actions" data-reveal>
-            <a
-              class="button button-light magnetic"
-              href="https://doi.org/10.22260/CRC-CSCE-2025/0182"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              DOI & paper
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="text-link text-link-light magnetic"
-              href="https://www.iaarc.org/publications/fulltext/CSCE_CRC_2025_FinalPaper-PDF_312.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Full text PDF
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="research-visual" data-reveal>
-          <p class="paper-meta">
-            <span>First author</span>
-            <span>Joint CSCE Construction Specialty & CRC Conference 2025</span>
-          </p>
-
-          <div class="research-metrics">
-            <div>
-              <strong><span data-count="97.4">97.4</span><small>%</small></strong>
-              <span>fewer search nodes</span>
-            </div>
-            <div>
-              <strong><span data-count="98.6">98.6</span><small>%</small></strong>
-              <span>fewer search loops</span>
-            </div>
-            <div>
-              <strong><span data-count="89">89</span><small>%</small></strong>
-              <span>lower cumulative lift</span>
-            </div>
-          </div>
-          <p class="metric-baseline">
-            <span>01–02</span> vs. standard 3D grid A*
-            <span>03</span> vs. penalty-free path
-          </p>
-
-          <svg class="path-diagram" viewBox="0 0 620 510" role="img" aria-label="Spherical crane path optimization diagram">
-            <defs>
-              <radialGradient id="pathGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="var(--accent)" stop-opacity=".15" />
-                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <circle cx="310" cy="255" r="196" fill="url(#pathGlow)" />
-            <g class="path-shells">
-              <circle cx="310" cy="255" r="78" />
-              <circle cx="310" cy="255" r="132" />
-              <circle cx="310" cy="255" r="186" />
-              <path d="M310 255 107 101M310 255l253-91M310 255l81 214M310 255l-210 122" />
-            </g>
-            <path class="risk-path" d="M105 112 C201 181 195 268 272 278 S391 330 476 403" />
-            <path class="safe-path" d="M105 112 C186 74 330 87 381 194 S436 321 476 403" />
-            <circle class="path-start" cx="105" cy="112" r="7" />
-            <circle class="path-end" cx="476" cy="403" r="7" />
-            <circle class="path-pulse" cx="381" cy="194" r="5" />
-            <g class="diagram-label">
-              <text x="72" y="92">PICK</text>
-              <text x="485" y="425">SET</text>
-              <text x="333" y="191">SAFE</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
     <section class="about-section section-shell" id="about" aria-labelledby="about-title">
-      <div class="section-heading" data-reveal>
-        <p class="section-index">04 / Background</p>
-        <h2 id="about-title">Engineer by training.<br /><em>Product person by instinct.</em></h2>
+      <div class="section-rule"><span class="section-index">04 / Background</span><span>Edmonton → Shenzhen</span></div>
+      <div class="chapter-heading">
+        <h2 id="about-title">A little about me.</h2>
+        <p>I studied computing science at the University of Alberta. Today I work across design and engineering, with a particular interest in what makes an AI product worth coming back to.</p>
       </div>
-
-      <div class="about-grid">
-        <div class="about-portrait" data-reveal aria-label="Monogram for Boshen Lin">
-          <span>BL</span>
-          <div class="portrait-cross" aria-hidden="true">+</div>
-          <p>BSc Computing Science (Honors)<br />University of Alberta · 2021–2026</p>
-        </div>
-
-        <div class="about-copy">
-          <p class="about-lead" data-reveal>
-            I studied computing science in Canada, published research in construction automation,
-            and now build AI products in Shenzhen.
-          </p>
-          <p data-reveal>
-            My favourite work happens when a problem has no clean boundary: a model needs a better
-            interface, an interface needs a better system, and the system needs someone to care about
-            how the whole thing feels after launch.
-          </p>
-          <p data-reveal>
-            I care about useful abstractions, honest interfaces, and the invisible engineering that
-            lets a product stay calm under pressure.
-          </p>
-        </div>
-      </div>
-
       <div class="experience-list" aria-label="Experience">
-        {
-          experience.map((item) => (
-            <article class="experience-row" data-reveal>
-              <p class="experience-date">{item.date}</p>
-              <div>
-                <h3>{item.role}</h3>
-                <p class="experience-company">{item.company} · {item.place}</p>
-              </div>
-              <p class="experience-summary">{item.text}</p>
-            </article>
-          ))
-        }
+        {experience.map((item) => (
+          <article class="experience-row">
+            <p class="experience-date">{item.date}</p>
+            <div><h3>{item.role}</h3><p>{item.company} · {item.place}</p></div>
+            <p class="experience-summary">{item.text}</p>
+          </article>
+        ))}
       </div>
-
-      <div class="credentials" data-reveal>
-        <p><span>Selected recognition</span> International Student Scholarship · UAlberta Undergraduate Leadership Award</p>
-        <p><span>Languages</span> English · Cantonese · Mandarin</p>
+      <div class="credentials">
+        <p><strong>Education</strong> BSc Computing Science (Honors) · University of Alberta</p>
+        <p><strong>Languages</strong> English · Cantonese · Mandarin</p>
+        <p><strong>Recognition</strong> International Student Scholarship · UAlberta Undergraduate Leadership Award</p>
       </div>
     </section>
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-glow" aria-hidden="true"></div>
-      <div class="section-shell contact-shell">
-        <p class="section-index" data-reveal>05 / Contact</p>
-        <h2 id="contact-title" data-reveal>
-          <span>Have a hard problem</span>{" "}
-          <span class="contact-heading-line">worth making <em>simple?</em></span>
-        </h2>
-        <p class="contact-copy" data-reveal>
-          I’m interested in AI products, product engineering, and teams that treat craft as a
-          practical advantage.
-        </p>
-
-        <div class="contact-actions" data-reveal>
-          <a
-            class="button button-primary"
-            href="mailto:blin1@ualberta.ca"
-            data-oyn-surface="ceramic"
-          >
-            Say hello
-            <span aria-hidden="true">→</span>
-          </a>
-          <button
-            class="copy-button"
-            type="button"
-            data-copy-email="blin1@ualberta.ca"
-            data-oyn-surface="machined"
-          >
-            <span class="copy-icon" aria-hidden="true">
-              <svg class="copy-icon-default" viewBox="0 0 20 20">
-                <rect x="6.5" y="6.5" width="9" height="9" rx="1.5"></rect>
-                <path d="M4.5 12.5h-.5A1.5 1.5 0 0 1 2.5 11V4A1.5 1.5 0 0 1 4 2.5h7A1.5 1.5 0 0 1 12.5 4v.5"></path>
+      <div class="section-shell">
+        <div class="section-rule"><span class="section-index">05 / Contact</span></div>
+        <div class="contact-body">
+          <div>
+            <h2 id="contact-title">Have a hard problem<br /> worth making <em>simple?</em></h2>
+            <p>I’m interested in product engineering, AI, and teams that care how their software feels to use.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:blin1@ualberta.ca">blin1@ualberta.ca <span aria-hidden="true">↗</span></a>
+            <button class="copy-button" type="button" data-copy-email="blin1@ualberta.ca" data-oyn-surface="machined">
+              <svg class="copy-icon-default" viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="6.5" y="6.5" width="9" height="9" rx="1.5" />
+                <path d="M4.5 12.5h-.5A1.5 1.5 0 0 1 2.5 11V4A1.5 1.5 0 0 1 4 2.5h7A1.5 1.5 0 0 1 12.5 4v.5" />
               </svg>
-              <svg class="copy-icon-success" viewBox="0 0 20 20">
-                <path d="m4.5 10 3.2 3.2 7.8-7.8"></path>
+              <svg class="copy-icon-success" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m4.5 10 3.2 3.2 7.8-7.8" />
               </svg>
-            </span>
-            <span data-copy-label>Copy email</span>
-          </button>
-          <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+              <span data-copy-label>Copy email</span>
+            </button>
+            <span class="sr-only" role="status" data-copy-status></span>
+          </div>
         </div>
-
-        <div class="contact-links" data-reveal>
-          <a href="https://github.com/blin2k" target="_blank" rel="noopener noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.linkedin.com/in/boshen-lin/" target="_blank" rel="noopener noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://doi.org/10.22260/CRC-CSCE-2025/0182" target="_blank" rel="noopener noreferrer">
-            Research <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
         <footer class="site-footer">
-          <span>© 2026 Boshen Lin</span>
-          <span>Made with care in Shenzhen</span>
-          <span>Astro · Motion · WebGPU · Three.js</span>
+          <span>© {new Date().getFullYear()} Boshen Lin</span>
+          <div>
+            <a href="https://github.com/blin2k" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/boshen-lin/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
         </footer>
       </div>
     </section>

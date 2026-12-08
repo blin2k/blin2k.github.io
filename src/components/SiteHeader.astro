@@ -7,19 +7,20 @@ const links = [
 ];
 ---
 
-<header class="site-header" data-header transition:persist="site-header">
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-    <span class="sr-only">Toggle navigation</span>
-    <span></span>
-    <span></span>
-  </button>
+<header class="site-header" transition:persist="site-header">
+  <div class="header-shell section-shell">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12" /><path d="M2 10.5h12" /></svg>
+    </button>
 
-  <nav class="site-nav" id="site-nav" aria-label="Primary">
-    {links.map(([label, href]) => (
-      <a class={label === "Contact" ? "nav-contact magnetic" : ""} href={href}>
-        {label}
-        {label === "Contact" && <span aria-hidden="true">↘</span>}
-      </a>
-    ))}
-  </nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      {links.map(([label, href]) => (
+        <a class={label === "Contact" ? "nav-contact" : ""} href={href}>
+          {label}
+          {label === "Contact" && <span aria-hidden="true">↘</span>}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>

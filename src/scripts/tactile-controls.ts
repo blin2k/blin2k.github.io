@@ -8,6 +8,7 @@ const finePointer = window.matchMedia("(pointer: fine)");
 
 let pageCleanup: Cleanup | undefined;
 let pageKey = "";
+let adapterAvailable: Promise<boolean> | undefined;
 
 const waitForIdle = () =>
   new Promise<void>((resolve) => {
@@ -116,7 +117,10 @@ const bindInteraction = (
     { signal },
   );
   host.addEventListener("focus", settle, { signal });
-  host.addEventListener("blur", settle, { signal });
+  host.addEventListener("blur", () => {
+    pressed = false;
+    settle();
+  }, { signal });
 
   return () => controls?.stop();
 };
@@ -324,6 +328,9 @@ const setupForCurrentPage = () => {
     if (disposed || controller.signal.aborted) return;
 
     try {
+      // Some browsers expose navigator.gpu even when no adapter is available.
+      adapterAvailable ??= navigator.gpu.requestAdapter().then(Boolean, () => false);
+      if (!(await adapterAvailable) || controller.signal.aborted) return;
       const cleanup = await mountSurfaces(hosts, controller.signal);
       if (disposed || controller.signal.aborted) cleanup();
       else runtimeCleanup = cleanup;

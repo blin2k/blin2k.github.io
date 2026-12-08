@@ -15,24 +15,6 @@ const finePointer = window.matchMedia("(pointer: fine)");
 let pageCleanup: Cleanup | undefined;
 let pageKey = "";
 
-const materialCopy: Record<MaterialKey, { index: string; description: string }> = {
-  paper: {
-    index: "01",
-    description:
-      "Warm, imperfect, and light. Paper holds the unfinished thought before the system turns it into action.",
-  },
-  ceramic: {
-    index: "02",
-    description:
-      "Fired, cool, and precise. Ceramic gives a digital control a believable resting weight and response.",
-  },
-  metal: {
-    index: "03",
-    description:
-      "Machined, dense, and durable. Metal represents the invisible infrastructure that keeps an experience steady.",
-  },
-};
-
 const createNoiseTexture = (kind: "paper" | "metal") => {
   const size = 256;
   const canvas = document.createElement("canvas");
@@ -87,14 +69,16 @@ const bindMaterialTabs = (
   );
 
   const activate = (material: MaterialKey) => {
+    const activeTab = tabs.find((tab) => tab.dataset.materialTarget === material);
+    if (!activeTab) return;
     tabs.forEach((tab) => {
-      const selected = tab.dataset.materialTarget === material;
+      const selected = tab === activeTab;
       tab.setAttribute("aria-checked", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     });
 
-    if (readoutIndex) readoutIndex.textContent = materialCopy[material].index;
-    if (readoutDescription) readoutDescription.textContent = materialCopy[material].description;
+    if (readoutIndex) readoutIndex.textContent = activeTab.dataset.materialIndex ?? "";
+    if (readoutDescription) readoutDescription.textContent = activeTab.dataset.materialDescription ?? "";
     onChange(material);
   };
 
@@ -108,10 +92,10 @@ const bindMaterialTabs = (
     tab.addEventListener(
       "keydown",
       (event) => {
-        const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+        const keys = ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"];
         if (!keys.includes(event.key)) return;
         event.preventDefault();
-        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
         const nextIndex =
           event.key === "Home"
             ? 0
@@ -152,28 +136,29 @@ const startThreeStudy = async (
     return { cleanup: () => undefined, setActiveMaterial: () => undefined };
   }
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
+  const context = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
     powerPreference: "high-performance",
   });
+  if (!context) throw new Error("WebGL 2 is unavailable.");
+
+  const renderer = new THREE.WebGLRenderer({ canvas, context });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, stage.clientWidth < 640 ? 1.25 : 1.7));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 0.88;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 50);
-  camera.position.set(0, 0.1, 8.8);
-  camera.lookAt(0, -0.02, 0);
 
   const room = new roomEnvironmentModule.RoomEnvironment();
   const pmrem = new THREE.PMREMGenerator(renderer);
   const environment = pmrem.fromScene(room, 0.04);
   scene.environment = environment.texture;
+  scene.environmentIntensity = 0.62;
 
   const group = new THREE.Group();
   group.position.y = 0.08;
@@ -212,34 +197,28 @@ const startThreeStudy = async (
     metalness: 0,
   });
   const ceramicMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xd8d5cd,
-    roughness: 0.22,
+    color: 0xd8c9ad,
+    roughness: 0.27,
     metalness: 0,
     clearcoat: 0.72,
     clearcoatRoughness: 0.2,
     sheen: 0.28,
     sheenColor: new THREE.Color(0xffffff),
   });
-  const ceramicInsetMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xf5f1e8,
-    roughness: 0.34,
-    metalness: 0,
-    clearcoat: 0.26,
-  });
   const metalMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x716b61,
+    color: 0x5a5145,
     roughness: 0.32,
     metalness: 0.86,
     roughnessMap: metalTexture ?? undefined,
     envMapIntensity: 1.15,
   });
   const accentMaterial = new THREE.MeshStandardMaterial({
-    color: 0xe47742,
-    roughness: 0.42,
+    color: 0xb45130,
+    roughness: 0.56,
     metalness: 0.08,
   });
   const plinthMaterial = new THREE.MeshStandardMaterial({
-    color: 0xd8cebd,
+    color: 0xaa9b83,
     roughness: 0.96,
     metalness: 0,
   });
@@ -254,7 +233,7 @@ const startThreeStudy = async (
 
   const paperGroup = new THREE.Group();
   paperGroup.position.set(-2.25, -0.13, -0.15);
-  paperGroup.rotation.y = 0.11;
+  paperGroup.rotation.y = 0.23;
   group.add(paperGroup);
 
   for (let index = 0; index < 4; index += 1) {
@@ -262,7 +241,7 @@ const startThreeStudy = async (
       new roundedBoxModule.RoundedBoxGeometry(2.05, 2.55, 0.045, 4, 0.035),
       index === 3 ? paperMaterial : paperEdgeMaterial,
     );
-    sheet.position.set(index * 0.025, index * 0.045, -index * 0.065);
+    sheet.position.set(index * 0.05, index * 0.055, -index * 0.065);
     sheet.rotation.z = -0.055 + index * 0.025;
     sheet.rotation.x = index * 0.008;
     sheet.castShadow = true;
@@ -272,7 +251,7 @@ const startThreeStudy = async (
 
   const ceramicGroup = new THREE.Group();
   ceramicGroup.position.set(0.15, -0.34, 0.08);
-  ceramicGroup.rotation.y = -0.06;
+  ceramicGroup.rotation.y = -0.24;
   group.add(ceramicGroup);
 
   const ceramicBody = new THREE.Mesh(
@@ -284,8 +263,8 @@ const startThreeStudy = async (
   ceramicGroup.add(ceramicBody);
 
   const ceramicInset = new THREE.Mesh(
-    new roundedBoxModule.RoundedBoxGeometry(0.82, 0.3, 0.1, 5, 0.12),
-    ceramicInsetMaterial,
+    new roundedBoxModule.RoundedBoxGeometry(0.65, 0.22, 0.1, 4, 0.04),
+    accentMaterial,
   );
   ceramicInset.position.set(0, -0.42, 0.35);
   ceramicInset.castShadow = true;
@@ -293,7 +272,7 @@ const startThreeStudy = async (
 
   const metalGroup = new THREE.Group();
   metalGroup.position.set(2.3, -0.69, 0.14);
-  metalGroup.rotation.y = -0.04;
+  metalGroup.rotation.y = -0.28;
   group.add(metalGroup);
 
   const metalDisc = new THREE.Mesh(
@@ -305,26 +284,13 @@ const startThreeStudy = async (
   metalDisc.receiveShadow = true;
   metalGroup.add(metalDisc);
 
-  const metalRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.025, 12, 72), accentMaterial);
+  const metalRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.014, 8, 72), accentMaterial);
   metalRing.position.z = 0.28;
   metalRing.castShadow = true;
   metalGroup.add(metalRing);
 
-  const threadCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-3.25, -0.78, 0.58),
-    new THREE.Vector3(-2.4, -0.43, 0.72),
-    new THREE.Vector3(-1.25, -0.86, 0.84),
-    new THREE.Vector3(-0.15, -0.5, 0.92),
-    new THREE.Vector3(1.15, -0.95, 0.86),
-    new THREE.Vector3(2.15, -0.5, 0.78),
-    new THREE.Vector3(3.04, -0.88, 0.62),
-  ]);
-  const thread = new THREE.Mesh(new THREE.TubeGeometry(threadCurve, 88, 0.026, 8, false), accentMaterial);
-  thread.castShadow = true;
-  group.add(thread);
-
-  const keyLight = new THREE.DirectionalLight(0xffebc9, 3.3);
-  keyLight.position.set(-4.2, 4.6, 6);
+  const keyLight = new THREE.DirectionalLight(0xffebc9, 2.85);
+  keyLight.position.set(-4.8, 5.2, 4.2);
   keyLight.castShadow = true;
   const shadowMapSize = stage.clientWidth < 640 ? 512 : 1024;
   keyLight.shadow.mapSize.set(shadowMapSize, shadowMapSize);
@@ -335,10 +301,10 @@ const startThreeStudy = async (
   keyLight.shadow.bias = -0.0003;
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0xc8d7c3, 14, 12, 2);
-  rimLight.position.set(4.4, 1.2, 4);
+  const rimLight = new THREE.PointLight(0xe5dac2, 7, 12, 2);
+  rimLight.position.set(4.4, 1.2, 1.8);
   scene.add(rimLight);
-  scene.add(new THREE.HemisphereLight(0xfff8e9, 0x45463e, 1.1));
+  scene.add(new THREE.HemisphereLight(0xfff8e9, 0x45463e, 0.72));
 
   const parts: StudyPart[] = [
     { key: "paper", group: paperGroup, restY: -0.13, restRotation: 0 },
@@ -360,6 +326,9 @@ const startThreeStudy = async (
     const height = Math.max(1, stageShell.clientHeight);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    const distance = Math.max(8.8, 15.4 / camera.aspect);
+    camera.position.set(0.2, distance * 0.21, distance);
+    camera.lookAt(0, -0.14, 0);
     camera.updateProjectionMatrix();
     renderStatic();
   };
@@ -369,7 +338,7 @@ const startThreeStudy = async (
 
     parts.forEach((part) => {
       const focused = part.key === activeMaterial;
-      const targetY = part.restY + (focused ? 0.12 : 0);
+      const targetY = part.restY + (focused ? 0.22 : 0);
       const targetRotation = part.restRotation + (focused ? -0.018 : 0);
       const yDelta = targetY - part.group.position.y;
       const rotationDelta = targetRotation - part.group.rotation.z;
@@ -388,8 +357,8 @@ const startThreeStudy = async (
     pointerY += (targetY - pointerY) * 0.08;
     group.rotation.y = pointerX * 0.085;
     group.rotation.x = -pointerY * 0.055;
-    keyLight.position.x = -4.2 + pointerX * 1.5;
-    keyLight.position.y = 4.6 - pointerY * 1.2;
+    keyLight.position.x = -4.8 + pointerX * 2.4;
+    keyLight.position.y = 5.2 - pointerY * 1.5;
     const partsMoving = updatePartStates();
     renderer.render(scene, camera);
     return Math.abs(xDelta) > 0.001 || Math.abs(yDelta) > 0.001 || partsMoving;

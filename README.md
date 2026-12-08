@@ -1,18 +1,14 @@
 # blin2k.github.io
 
-The personal site of Boshen Lin. It is a static, content-first portfolio built around three ideas:
-
-- Dieter Rams: less, but better.
-- Apple: one clear story per viewport, with motion used to explain sequence.
-- Notion and Linear: modular information, quiet surfaces, and crisp functional details.
+Boshen Lin’s portfolio brings together selected product work, research, and an interactive material study.
 
 ## Stack
 
 - Astro static output
 - TypeScript
-- Motion for scroll-linked movement, counters, and in-view reveals
-- Hand-authored SVG diagrams and CSS
-- One generated material study for the hero artwork
+- Motion and OYN for tactile WebGPU controls, with CSS fallbacks
+- Three.js for the material viewer, loaded when its section approaches the viewport
+- HTML and SVG interface illustrations, plus generated cover artwork
 - Locally hosted variable fonts
 - GitHub Pages deployment through Actions
 

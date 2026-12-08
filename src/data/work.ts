@@ -3,12 +3,13 @@ export interface WorkProject {
   index: string;
   eyebrow: string;
   title: string;
+  shortSummary: string;
+  previewDescription: string;
   summary: string;
   tags: string[];
   problem: string;
   constraints: string[];
   decisions: Array<{
-    label: string;
     title: string;
     body: string;
   }>;
@@ -21,6 +22,8 @@ export const workProjects: WorkProject[] = [
     index: "01",
     eyebrow: "AI writing systems",
     title: "Signal in the noise",
+    shortSummary: "Making confidence, cost, and next steps clear in AI-assisted writing.",
+    previewDescription: "A writing workspace pairs a highlighted passage with a review panel that suggests a concrete edit.",
     summary:
       "A product and platform system for AI-assisted writing, detection, evaluation, and subscription workflows. I worked across the web experience, service layer, analytics, and multi-site content infrastructure.",
     tags: ["Next.js", "NestJS", "Analytics", "Subscriptions"],
@@ -33,17 +36,14 @@ export const workProjects: WorkProject[] = [
     ],
     decisions: [
       {
-        label: "01",
         title: "Evaluations became interface states",
         body: "Detection and rewriting results were translated into clear confidence, context, and recovery states instead of exposing raw model output.",
       },
       {
-        label: "02",
         title: "One platform, many front doors",
         body: "Shared services and analytics were paired with site-specific content and SEO, keeping each surface distinctive without duplicating the operating model.",
       },
       {
-        label: "03",
         title: "Billing is a product flow",
         body: "Plans, credits, retries, cancellation, and support were treated as one connected lifecycle rather than isolated backend features.",
       },
@@ -56,6 +56,8 @@ export const workProjects: WorkProject[] = [
     index: "02",
     eyebrow: "AI companion app",
     title: "Stories that remember",
+    shortSummary: "An AI companion that can pick up a story where you left it.",
+    previewDescription: "A chat companion recalls a detail from an earlier conversation and offers to continue the story.",
     summary:
       "A multilingual consumer product spanning Flutter, web, and service infrastructure. The work included persistent memory, recommendation, proactive messaging, community content, and mobile monetization.",
     tags: ["Flutter", "NestJS", "Memory", "In-app purchase"],
@@ -68,17 +70,14 @@ export const workProjects: WorkProject[] = [
     ],
     decisions: [
       {
-        label: "01",
         title: "Context was designed as a system",
         body: "Conversation state, long-term memory, and character information were separated so each could evolve without making every prompt carry the full history.",
       },
       {
-        label: "02",
         title: "Cross-client behavior stayed explicit",
         body: "Flutter and web consumers shared service contracts while preserving platform-specific interaction patterns and lifecycle behavior.",
       },
       {
-        label: "03",
         title: "Recovery is part of the narrative",
         body: "Streaming, retries, moderation, and interruption states were designed to protect continuity instead of resetting the experience.",
       },
@@ -91,6 +90,8 @@ export const workProjects: WorkProject[] = [
     index: "03",
     eyebrow: "3D generation",
     title: "Ideas, given dimension",
+    shortSummary: "A predictable path from image to model, even when generation takes time.",
+    previewDescription: "A wireframe model appears in a viewer with a clear ready state and a GLB export control.",
     summary:
       "An image-to-3D product with generation queues, mesh processing, export pipelines, cloud assets, and credit accounting. The goal was to make a technical workflow feel direct and recoverable.",
     tags: ["Three.js", "Queues", "3D pipelines", "Cloud storage"],
@@ -103,17 +104,14 @@ export const workProjects: WorkProject[] = [
     ],
     decisions: [
       {
-        label: "01",
         title: "The queue became visible",
         body: "Generation state, retries, and recoverability were modeled explicitly so the product could explain what was happening rather than showing an indefinite spinner.",
       },
       {
-        label: "02",
         title: "Export paths stayed separate",
         body: "Preview, mesh processing, and downloadable formats were separated so one slow or unsupported conversion would not block the primary result.",
       },
       {
-        label: "03",
         title: "Credits follow task state",
         body: "Consumption, failure, and refund behavior were tied to the generation lifecycle to keep billing understandable and recoverable.",
       },
